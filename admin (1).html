@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | R.J Collection</title>
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--bg:#F5F3EE;--card:#fff;--ink:#17140f;--muted:#6b6354;--line:#e6e0d1;--gold:#C9A14A;--g1:#F3D987;--black:#0E0C09;--err:#B3261E;--ok:#1F7A3D}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .98rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:10;background:var(--black);color:#fff;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;flex-wrap:wrap}
+.top b{color:var(--g1);margin-right:auto}
+.wrap{max-width:62rem;margin:0 auto;padding:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem;margin-bottom:1rem}
+h1,h2{margin:0 0 .8rem}h1{font-size:1.4rem}h2{font-size:1.1rem}
+.btn{display:inline-block;background:var(--black);color:#fff;border:1px solid var(--black);border-radius:.45rem;padding:.55rem 1rem;font:600 .95rem inherit;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#17140f}
+.btn.alt{background:#fff;color:var(--ink);border-color:#cfc7b3}
+.btn.red{background:#fff;color:var(--err);border-color:#e5b4af}
+.btn.sm{padding:.35rem .7rem;font-size:.85rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem}
+.tabs button{flex:1;padding:.7rem;border:1px solid var(--line);background:#fff;border-radius:.5rem;font:600 1rem inherit;cursor:pointer}
+.tabs button.on{background:var(--black);color:var(--g1);border-color:var(--black)}
+label{display:block;font-weight:600;margin:0 0 .85rem;font-size:.92rem}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=password],input[type=number],textarea,select,input[type=file]{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;border:1.5px solid #d9d2bf;border-radius:.45rem;background:#fff;font:inherit;font-weight:400}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,161,74,.25)}
+.chk{display:flex;gap:.5rem;align-items:center;font-weight:500}.chk input{width:1.1rem;height:1.1rem;margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.item{display:grid;grid-template-columns:4rem 1fr auto;gap:.9rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item img{width:4rem;height:5.3rem;object-fit:cover;border-radius:.35rem;background:#eee}
+.item small{color:var(--muted)}
+.msg{padding:.7rem 1rem;border-radius:.5rem;margin-bottom:1rem;font-weight:500}
+.msg.err{background:#FDECEA;color:#7A1710;border:1px solid #F3B8B2}
+.msg.ok{background:#E6F4EA;color:#14532D;border:1px solid #B7DFC3}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:1rem;font-size:.78rem;font-weight:700;background:#eee}
+.badge.pending{background:#FFF1CC;color:#7a5a00}.badge.confirmed{background:#DDEBFF;color:#1a4b8c}.badge.shipped{background:#E8DDFF;color:#4b2a8c}
+.badge.delivered{background:#DDF3E3;color:#14532D}.badge.cancelled{background:#FBDDDA;color:#7A1710}
+.ord{border-bottom:1px solid var(--line);padding:.9rem 0}.ord:last-child{border:0}
+.ord .h{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.3rem}
+.prev{width:7rem;border-radius:.4rem;margin-top:.5rem;border:1px solid var(--line)}
+.login{max-width:24rem;margin:12vh auto;padding:0 1rem}
+.hide{display:none!important}
+@media(max-width:40rem){.g2{grid-template-columns:1fr}.item{grid-template-columns:3.5rem 1fr}.item .acts{grid-column:1/-1}}
+</style></head>
+<body>
+
+<div id="loginView" class="login hide">
+  <div class="card">
+    <h1 style="text-align:center">R.J Collection</h1>
+    <p style="text-align:center;color:var(--muted);margin-top:-.4rem">Admin login</p>
+    <div id="loginMsg"></div>
+    <form id="loginForm">
+      <label>Email<input type="email" id="em" required autocomplete="username"></label>
+      <label>Password<input type="password" id="pw" required autocomplete="current-password"></label>
+      <button class="btn gold" style="width:100%" type="submit">Log in</button>
+    </form>
+  </div>
+</div>
+
+<div id="appView" class="hide">
+  <div class="top"><b>R.J Collection · Admin</b><a class="btn sm alt" href="index.html" target="_blank">View site</a><button class="btn sm gold" id="outBtn" type="button">Log out</button></div>
+  <div class="wrap">
+    <div id="note"></div>
+    <div class="tabs"><button id="tP" class="on" type="button">Products</button><button id="tO" type="button">Orders <span id="oc"></span></button></div>
+
+    <div id="pView">
+      <div class="card hide" id="seedBox">
+        <h2>Your shop is empty</h2>
+        <p>Add the 4 starter dresses from the old website, then edit or delete them as you like.</p>
+        <button class="btn gold" id="seedBtn" type="button">Add starter products</button>
+      </div>
+
+      <div class="card" id="formCard">
+        <h2 id="fTitle">Add product</h2>
+        <form id="pf">
+          <label>Name<input type="text" id="fName" required maxlength="120"></label>
+          <div class="g2">
+            <label>Price (৳)<input type="number" id="fPrice" min="1" required inputmode="numeric"></label>
+            <label>Category <small>(e.g. Kurti set, Anarkali)</small><input type="text" id="fCat" list="cats" maxlength="40"><datalist id="cats"></datalist></label>
+          </div>
+          <div class="g2">
+            <label>Badge <small>(e.g. New, Hot, Sale)</small><input type="text" id="fTag" maxlength="20" value="New"></label>
+            <label class="chk" style="margin-top:1.7rem"><input type="checkbox" id="fSold"> Sold out</label>
+          </div>
+          <label>Description<textarea id="fDesc" rows="3" maxlength="500"></textarea></label>
+          <label>Photo <small>(it is made smaller automatically)</small><input type="file" id="fImg" accept="image/*"><img id="fPrev" class="prev hide" alt=""></label>
+          <div class="row"><button class="btn gold" id="saveBtn" type="submit">Save product</button><button class="btn alt hide" id="cancelBtn" type="button">Cancel edit</button></div>
+        </form>
+      </div>
+
+      <div class="card"><h2>All products <span id="pc" style="color:var(--muted);font-weight:400"></span></h2><div id="plist"></div></div>
+    </div>
+
+    <div id="oView" class="hide"><div class="card"><h2>Customer orders</h2><div id="olist"><p style="color:var(--muted)">Loading...</p></div></div></div>
+  </div>
+</div>
+
+<script type="module">
+import { firebaseConfig } from "./config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, query, orderBy, addDoc, setDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const app = initializeApp(firebaseConfig), db = getFirestore(app), auth = getAuth(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const STATUS = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
+let products = [], editId = null, editImage = "", newImage = "", unsubP = null, unsubO = null;
+
+function note(text, kind) { $("note").innerHTML = text ? '<div class="msg ' + (kind || "ok") + '">' + esc(text) + '</div>' : ""; if (text && kind !== "err") setTimeout(() => { $("note").innerHTML = ""; }, 4000); }
+function fail(e) { console.error(e); note(e && e.code === "permission-denied" ? "Not allowed. Log in with the admin email that is set in the Firebase rules." : "Something went wrong: " + (e && e.message ? e.message : e), "err"); }
+
+// ---- Login ----
+$("loginForm").addEventListener("submit", async ev => {
+  ev.preventDefault(); $("loginMsg").innerHTML = "";
+  try { await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); }
+  catch (e) { $("loginMsg").innerHTML = '<div class="msg err">Wrong email or password.</div>'; }
+});
+$("outBtn").addEventListener("click", () => signOut(auth));
+onAuthStateChanged(auth, user => {
+  if (user) { $("loginView").classList.add("hide"); $("appView").classList.remove("hide"); start(); }
+  else { $("appView").classList.add("hide"); $("loginView").classList.remove("hide"); stop(); }
+});
+function stop() { if (unsubP) unsubP(); if (unsubO) unsubO(); unsubP = unsubO = null; }
+
+// ---- Tabs ----
+function tab(p) { $("pView").classList.toggle("hide", !p); $("oView").classList.toggle("hide", p); $("tP").classList.toggle("on", p); $("tO").classList.toggle("on", !p); }
+$("tP").addEventListener("click", () => tab(true)); $("tO").addEventListener("click", () => tab(false));
+
+// ---- Start listeners ----
+function start() {
+  stop();
+  unsubP = onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), snap => {
+    products = snap.docs.map(d => ({ id: d.id, ...d.data() })); drawProducts();
+  }, fail);
+  unsubO = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
+    drawOrders(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+  }, fail);
+}
+
+function drawProducts() {
+  $("pc").textContent = products.length ? "(" + products.length + ")" : "";
+  $("seedBox").classList.toggle("hide", products.length > 0);
+  const cats = [...new Set(products.map(p => (p.category || "").trim()).filter(Boolean))];
+  $("cats").innerHTML = cats.map(c => '<option value="' + esc(c) + '">').join("");
+  $("plist").innerHTML = products.length ? products.map(p =>
+    '<div class="item"><img src="' + esc(p.image) + '" alt="">'
+    + '<div><b>' + esc(p.name) + '</b>' + (p.soldOut ? ' <span class="badge cancelled">Sold out</span>' : '') + '<br><small>৳' + fmt(p.price) + (p.category ? ' · ' + esc(p.category) : '') + '</small></div>'
+    + '<div class="acts row"><button class="btn sm alt" data-e="' + esc(p.id) + '" type="button">Edit</button><button class="btn sm red" data-d="' + esc(p.id) + '" type="button">Delete</button></div></div>'
+  ).join("") : '<p style="color:var(--muted)">No products yet.</p>';
+}
+$("plist").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.e) { startEdit(b.dataset.e); }
+  if (b.dataset.d) {
+    const p = products.find(x => x.id === b.dataset.d);
+    if (p && confirm('Delete "' + p.name + '"?')) { try { await deleteDoc(doc(db, "products", p.id)); note("Product deleted."); } catch (e) { fail(e); } }
+  }
+});
+
+// ---- Image: shrink in the browser so it fits the free database ----
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      let max = 900, q = 0.8, out = "";
+      for (let i = 0; i < 6; i++) {
+        const r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", q);
+        if (out.length < 700000) break;
+        max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.08);
+      }
+      URL.revokeObjectURL(url);
+      out.length < 900000 ? res(out) : rej(new Error("Photo is too big. Please choose a smaller photo."));
+    };
+    img.onerror = () => rej(new Error("Could not read this photo."));
+    img.src = url;
+  });
+}
+$("fImg").addEventListener("change", async () => {
+  const f = $("fImg").files[0]; if (!f) return;
+  try { newImage = await shrink(f); $("fPrev").src = newImage; $("fPrev").classList.remove("hide"); } catch (e) { newImage = ""; fail(e); }
+});
+
+// ---- Add / edit ----
+function resetForm() {
+  editId = null; editImage = ""; newImage = ""; $("pf").reset(); $("fTag").value = "New";
+  $("fTitle").textContent = "Add product"; $("cancelBtn").classList.add("hide"); $("fPrev").classList.add("hide");
+}
+function startEdit(id) {
+  const p = products.find(x => x.id === id); if (!p) return;
+  editId = id; editImage = p.image || ""; newImage = "";
+  $("fName").value = p.name || ""; $("fPrice").value = p.price || ""; $("fCat").value = p.category || "";
+  $("fTag").value = p.tag || ""; $("fDesc").value = p.desc || ""; $("fSold").checked = !!p.soldOut; $("fImg").value = "";
+  $("fPrev").src = editImage; $("fPrev").classList.toggle("hide", !editImage);
+  $("fTitle").textContent = "Edit product"; $("cancelBtn").classList.remove("hide");
+  $("formCard").scrollIntoView({ behavior: "smooth" });
+}
+$("cancelBtn").addEventListener("click", resetForm);
+$("pf").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const image = newImage || editImage;
+  if (!image) { note("Please choose a photo.", "err"); return; }
+  const data = { name: $("fName").value.trim(), price: Math.round(+$("fPrice").value), category: $("fCat").value.trim(), tag: $("fTag").value.trim(), desc: $("fDesc").value.trim(), soldOut: $("fSold").checked, image };
+  $("saveBtn").disabled = true;
+  try {
+    if (editId) { await updateDoc(doc(db, "products", editId), data); note("Product saved."); }
+    else { await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() }); note("Product added. It is live on the website now."); }
+    resetForm();
+  } catch (e) { fail(e); }
+  $("saveBtn").disabled = false;
+});
+
+// ---- Starter products ----
+$("seedBtn").addEventListener("click", async () => {
+  const S = [
+    ["Embroidered kurti set", "Kurti set", "Rani pink kurti with embroidered neckline, sleeves and hem, paired with cream palazzo pants.", "p1.jpg"],
+    ["Printed three-piece", "Three-piece", "Navy printed kurti, trousers and floral dupatta with a rich border.", "p2.jpg"],
+    ["Festive anarkali set", "Anarkali", "Red anarkali with gold embroidered border and matching dupatta, made for weddings and Eid.", "p3.jpg"],
+    ["Printed anarkali set", "Anarkali", "Black paisley print anarkali with a matching orange printed dupatta.", "p4.jpg"]
+  ];
+  $("seedBtn").disabled = true;
+  try {
+    // older timestamps first so the order on the website matches this list
+    for (let i = S.length - 1; i >= 0; i--) {
+      const s = S[i];
+      await addDoc(collection(db, "products"), { name: s[0], price: 999, category: s[1], tag: "New", desc: s[2], soldOut: false, image: s[3], createdAt: new Date(Date.now() - i * 1000) });
+    }
+    note("Starter products added.");
+  } catch (e) { fail(e); }
+  $("seedBtn").disabled = false;
+});
+
+// ---- Orders ----
+function drawOrders(list) {
+  const pend = list.filter(o => o.status === "pending").length;
+  $("oc").textContent = pend ? "(" + pend + " new)" : "";
+  $("olist").innerHTML = list.length ? list.map(o => {
+    const when = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString() : "";
+    const ph = String(o.phone || "").replace(/\D/g, ""), wa = ph.startsWith("88") ? ph : "88" + ph;
+    return '<div class="ord"><div class="h"><div><b>' + esc(o.product) + '</b> × ' + esc(o.qty) + ' · Size ' + esc(o.size) + '</div><div><b>৳' + fmt(o.total) + '</b></div></div>'
+      + '<div>' + esc(o.name) + ' · <a href="tel:' + esc(ph) + '">' + esc(o.phone) + '</a> · <a href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a></div>'
+      + '<div style="color:var(--muted)">' + esc(o.address) + (o.map ? ' · <a href="' + esc(o.map) + '" target="_blank" rel="noopener">Map</a>' : '') + '</div>'
+      + '<div style="color:var(--muted)">' + esc(o.payment) + (o.trx ? ' · TrxID ' + esc(o.trx) : '') + ' · ' + esc(when) + '</div>'
+      + '<div class="row" style="margin-top:.5rem"><span class="badge ' + esc(o.status) + '">' + esc(o.status) + '</span>'
+      + '<select data-s="' + esc(o.id) + '" style="width:auto;margin:0">' + STATUS.map(s => '<option' + (s === o.status ? ' selected' : '') + '>' + s + '</option>').join("") + '</select>'
+      + '<button class="btn sm red" data-x="' + esc(o.id) + '" type="button">Delete</button></div></div>';
+  }).join("") : '<p style="color:var(--muted)">No orders yet.</p>';
+}
+$("olist").addEventListener("change", async ev => {
+  const s = ev.target.closest("select"); if (!s) return;
+  try { await updateDoc(doc(db, "orders", s.dataset.s), { status: s.value }); note("Order status updated."); } catch (e) { fail(e); }
+});
+$("olist").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b || !b.dataset.x) return;
+  if (confirm("Delete this order permanently?")) { try { await deleteDoc(doc(db, "orders", b.dataset.x)); note("Order deleted."); } catch (e) { fail(e); } }
+});
+</script>
+</body></html>
