@@ -1,2 +1,0 @@
-# RJ-COLLECTION
- hlw customer
